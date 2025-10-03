@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profile Randomizer</title>
+ 
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    .student-image {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%; 
+      margin-bottom: 10px;
+      object-fit: cover;
+      border: 2px solid #007bff;
+    }
+    .info-box {
+      min-height: 260px;
+      transition: all 0.3s ease-in-out;
+    }
+  </style>
+</head>
+<body class="bg-light d-flex align-items-center justify-content-center vh-100">
+
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-md-6">
+        
+        
+        <div class="card shadow-lg">
+          <div class="card-body text-center">
+            <h2 class="mb-3">Profile Randomizer</h2>
+            
+            
+            <div class="info-box border rounded p-3 mb-3" id="infoBox">
+              Click a button below to see information
+            </div>
+
+            
+            <div class="d-flex flex-wrap justify-content-center gap-2">
+              <button class="btn btn-primary" onclick="showStudentInfo()">Info</button>
+              <button class="btn btn-success" onclick="showSubjects()">Subjects</button>
+              <button class="btn btn-danger" onclick="randomProfile()">Random Profile</button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <script>
+    
+    const students = [
+      { 
+        name: "Joseph Rovalo", 
+        age: 21, 
+        gender: "Male", 
+        program: "BSIT", 
+        picture: "481278994_9300369290030622_583240654399554149_n.jpg" 
+      },
+      { 
+        name: "Randel Velete", 
+        age: 25, 
+        gender: "Male", 
+        program: "BSIT", 
+        picture: "474750046_963459319130319_7494518975100511510_n.jpg" 
+      },
+      { 
+        name: "Hans Magalaman", 
+        age: 21, 
+        gender: "Male", 
+        program: "BSIT", 
+        picture: "462558235_850921390248988_2095599318536566451_n.jpg" 
+      },
+      { 
+        name: "Miko Patindol", 
+        age: 21, 
+        gender: "Male", 
+        program: "BSIT", 
+        picture: "461157752_3821440644843599_4761617901928455006_n.jpg" 
+      },
+      { 
+        name: "Ace Dela Cruz", 
+        age: 21, 
+        gender: "Male", 
+        program: "BSIT", 
+        picture: "460596499_3884050501913811_8337717184262681957_n.jpg" 
+      }
+    ];
+
+    const subjects = [
+      { code: "IT 8/L", title: "Advanced Database Systems" },
+      { code: "IT 9/L", title: "Network Technologies 2" },
+      { code: "IT 10/L", title: "Information Assurance and Security" },
+      { code: "IT 11/L", title: "Web Systems and Technologies" },
+      { code: "IT 12/L", title: "Multimedia Systems" },
+      { code: "GE-ET", title: "Ethics" },
+      { code: "IT E3/L", title: "IT Elective 3" }
+    ];
+
+    function getRandomItem(array) {
+      return array[Math.floor(Math.random() * array.length)];
+    }
+
+    
+    function showStudentInfo() {
+      const student = getRandomItem(students);
+      const infoBox = document.getElementById('infoBox');
+      
+      infoBox.innerHTML = `
+        <img src="${student.picture}" alt="Student" class="student-image">
+        <h4>Student Information</h4>
+        <p><strong>Name:</strong> ${student.name}</p>
+        <p><strong>Age:</strong> ${student.age}</p>
+        <p><strong>Gender:</strong> ${student.gender}</p>
+        <p><strong>Program:</strong> ${student.program}</p>
+      `;
+    }
+
+    
+    function showSubjects() {
+      const infoBox = document.getElementById('infoBox');
+      let subjectsHTML = `<h4>Course Subjects</h4>`;
+      
+      subjects.forEach(subject => {
+        subjectsHTML += `<p><strong>${subject.code}</strong> - ${subject.title}</p>`;
+      });
+      
+      infoBox.innerHTML = subjectsHTML;
+    }
+
+    
+    function randomProfile() {
+      const student = getRandomItem(students);
+      const randomSubject = getRandomItem(subjects);
+      const infoBox = document.getElementById('infoBox');
+
+      infoBox.innerHTML = `
+        <img src="${student.picture}" alt="Student" class="student-image">
+        <h4>Random Profile</h4>
+        <p><strong>Name:</strong> ${student.name}</p>
+        <p><strong>Program:</strong> ${student.program}</p>
+        <p><em>Favorite Subject:</em> ${randomSubject.title}</p>
+      `;
+    }
+  </script>
+
+</body>
+</html>
